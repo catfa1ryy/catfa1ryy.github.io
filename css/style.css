@@ -223,3 +223,247 @@ a:hover { color: var(--ink-dark); }
     animation: none !important;
   }
 }
+
+/* =========================================================
+   whoami: the ID badge (whoami.html)
+   ========================================================= */
+body.no-scroll { overflow: hidden; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.overlay[hidden] { display: none; }
+
+.overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, .86);
+  backdrop-filter: blur(2px);
+  cursor: default;
+}
+
+/* the lanyard + badge swing together from the top centre */
+.badge-drop {
+  --lan: clamp(64px, 15vh, 140px);   /* lanyard length */
+  position: relative;
+  width: min(880px, 92vw);
+  padding-top: var(--lan);
+  transform-origin: 50% 0;
+  perspective: 1400px;
+}
+
+.lanyard {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 180px;
+  height: var(--lan);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.lanyard__clip {
+  position: absolute;
+  top: calc(var(--lan) - 30px);
+  left: 50%;
+  width: 26px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: #C9C9D1;
+  z-index: 3;
+}
+/* the ring hooks through the hole in the badge */
+.lanyard__clip span {
+  position: absolute;
+  top: 15px;
+  left: 4px;
+  width: 18px;
+  height: 40px;
+  border: 3.5px solid #AEAEB8;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  column-gap: 44px;
+  row-gap: 28px;
+  max-height: calc(100svh - var(--lan) - 24px);
+  overflow-y: auto;
+  padding: 52px 44px 40px;
+  background: #FFFFFF;
+  border: 1px solid #E1DEF6;
+  border-radius: 26px;
+  box-shadow: 0 30px 70px rgba(75, 63, 214, .16), 0 4px 14px rgba(0, 0, 0, .05);
+  transition: transform .15s ease-out;
+  outline: none;
+}
+
+.badge__hole {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 72px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  background: #F1F0F7;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12);
+}
+
+.badge__close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.badge__close:hover { color: var(--ink-dark); }
+.badge__close:focus-visible { outline: 2px dashed var(--ink); outline-offset: 2px; }
+
+.badge__left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.badge__find .badge__label { margin-top: 22px; }
+
+.badge__photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #EFE6F7;
+  display: grid;
+  place-items: center;
+}
+.badge__photo span { font-family: var(--mono); font-size: 13px; color: #6E5A8F; }
+.badge__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge__barcode { grid-column: 1 / -1; width: 100%; height: 34px; fill: var(--text); }
+
+.badge__info { min-width: 0; }
+
+.badge__name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 62px;
+  line-height: .95;
+}
+.badge__role {
+  margin: 8px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--grey);
+}
+.badge__label {
+  margin: 22px 0 0;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--ink);
+}
+.badge__about { margin-top: 8px; }
+.badge__about p {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.badge__about p:last-child { margin-bottom: 0; }
+
+.badge__links { list-style: none; margin: 4px 0 0; padding: 0; }
+.badge__links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 9px 4px;
+  border-bottom: 1.5px dashed #D9D6F5;
+  color: var(--text);
+  text-decoration: none;
+  transition: background .15s;
+}
+.badge__links a:hover { background: #F7F5FF; color: var(--text); }
+.badge__links a:focus-visible { outline: 2px dashed var(--ink); outline-offset: 2px; }
+.badge__links svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.badge__site { flex: none; width: 92px; font-family: var(--mono); font-size: 13px; color: var(--ink); }
+.badge__handle { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.badge__arrow { font-family: var(--mono); font-size: 14px; color: var(--ink); transition: transform .15s; }
+.badge__links a:hover .badge__arrow { transform: translate(2px, -2px); }
+
+/* phones: one column, photo on top */
+@media (max-width: 760px) {
+  .badge-drop { --lan: 56px; width: calc(100vw - 32px); }
+  .badge { grid-template-columns: 1fr; row-gap: 16px; padding: 40px 20px 20px; border-radius: 22px; }
+  .badge__left { display: contents; }
+  .badge__photo { order: 1; }
+  .badge__info { order: 2; }
+  .badge__find { order: 3; }
+  .badge__find .badge__label { margin-top: 0; }
+  .badge__barcode { order: 4; height: 24px; }
+  .badge__name { font-size: 38px; }
+  .badge__role { font-size: 11px; margin-top: 6px; }
+  .badge__label { margin-top: 14px; font-size: 10.5px; }
+  .badge__about p { font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
+  .badge__site { width: 80px; font-size: 12px; }
+  .badge__handle { font-size: 13px; }
+  .badge__links a { padding: 7px 2px; }
+}
+
+/* open: drops in and swings to a stop. close: lifts away */
+.overlay.is-open .overlay__backdrop { animation: fade-in .3s ease both; }
+.overlay.is-open .badge-drop { animation: badge-drop .95s cubic-bezier(.25, .8, .3, 1) both; }
+.overlay.is-closing .overlay__backdrop { animation: fade-in .35s ease reverse both; }
+.overlay.is-closing .badge-drop { animation: badge-lift .4s cubic-bezier(.5, 0, .8, .4) both; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes badge-drop {
+  0%   { transform: translateY(-110vh) rotate(-8deg); }
+  50%  { transform: translateY(0) rotate(5deg); }
+  68%  { transform: translateY(0) rotate(-3deg); }
+  84%  { transform: translateY(0) rotate(1.2deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+@keyframes badge-lift {
+  from { transform: translateY(0) rotate(0); }
+  to   { transform: translateY(-110vh) rotate(-5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay.is-open .overlay__backdrop,
+  .overlay.is-open .badge-drop,
+  .overlay.is-closing .overlay__backdrop,
+  .overlay.is-closing .badge-drop { animation: none; }
+}
