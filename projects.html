@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>projects · qiao zhen</title>
+  <meta name="description" content="Projects by qiao zhen, cybersecurity and digital forensics student.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body class="no-scroll">
+
+  <div class="overlay overlay--window" id="projects">
+    <a class="overlay__backdrop" href="index.html" data-close aria-label="Back to home" tabindex="-1"></a>
+
+    <section class="finder" role="dialog" aria-modal="true" aria-label="Projects" tabindex="-1">
+      <header class="finder__bar">
+        <a class="finder__dot finder__dot--close" href="index.html" data-close aria-label="Close and go back home"></a>
+        <span class="finder__dot finder__dot--min" aria-hidden="true"></span>
+        <span class="finder__dot finder__dot--max" aria-hidden="true"></span>
+        <span class="finder__nav">
+          <button type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        </span>
+        <span class="finder__path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>~/qiaozhen/projects</span>
+      </header>
+
+      <div class="finder__body">
+        <aside class="finder__side">
+          <p class="finder__heading">PROJECTS</p>
+          <button class="file is-selected" type="button" data-project="sproutscan" aria-controls="p-sproutscan" aria-pressed="true">
+            <svg viewBox="0 0 96 64" aria-hidden="true"><defs><radialGradient id="gs-sproutscan" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset=".45" stop-color="#A9D9A1"/><stop offset="1" stop-color="#6FAF66"/></radialGradient></defs><ellipse cx="48" cy="56" rx="30" ry="4" fill="#000" opacity=".07"/><rect x="10" y="16" width="76" height="30" rx="15" fill="url(#gs-sproutscan)"/><text x="48.6" y="35.6" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="13" fill="#fff" opacity=".7">001</text><text x="48" y="35" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="13" fill="#6FAF66" opacity=".55">001</text></svg>
+            <span class="file__text"><span class="file__name">sproutscan</span><span class="file__no">project 001</span></span>
+          </button>
+          <button class="file" type="button" data-project="enclave" aria-controls="p-enclave" aria-pressed="false">
+            <svg viewBox="0 0 96 64" aria-hidden="true"><defs><radialGradient id="gs-enclave" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset=".45" stop-color="#DCC6EC"/><stop offset="1" stop-color="#A98BC9"/></radialGradient></defs><ellipse cx="48" cy="56" rx="30" ry="4" fill="#000" opacity=".07"/><circle cx="48" cy="30" r="26" fill="url(#gs-enclave)"/><text x="48.6" y="35.6" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="13" fill="#fff" opacity=".7">002</text><text x="48" y="35" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="13" fill="#A98BC9" opacity=".55">002</text></svg>
+            <span class="file__text"><span class="file__name">enclave</span><span class="file__no">project 002</span></span>
+          </button>
+          <div class="file file--ghost" aria-hidden="true">
+            <svg viewBox="0 0 96 64"><circle cx="48" cy="30" r="24" fill="none" stroke="#B9B6CC" stroke-width="2.5" stroke-dasharray="5 4"/><text x="48" y="35" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="13" fill="#B9B6CC">003</text></svg>
+            <span class="file__text"><span class="file__name">next project</span><span class="file__no">coming soon</span></span>
+          </div>
+          <p class="finder__hint">click a pill to preview it.</p>
+        </aside>
+
+        <div class="finder__main">
+          <article class="preview" id="p-sproutscan" aria-labelledby="t-sproutscan">
+            <p class="preview__no">PROJECT 001</p>
+            <h2 class="preview__name" id="t-sproutscan">sproutscan</h2>
+            <div class="preview__meta">
+              <p>team project · 2025</p>
+              <ul class="preview__tags"><li>CRUD</li><li>Weather API</li><li>Map API</li></ul>
+            </div>
+            <div class="preview__body">
+              <div>
+                <p class="preview__desc">A web-based farm management platform that replaces scattered manual tracking with one central system: real-time farm data, crop growth stages, pest detection, farm records and issue reports.</p>
+                <h3 class="preview__label">MY ROLE</h3>
+                <p class="preview__role">Real-time Farm Monitoring &amp; Management: the farm registry dashboard, live weather and map API integration, validated updates, soft delete with recovery, and search.</p>
+              </div>
+              <div class="preview__stats"><div class="preview__stat"><strong>live</strong><span>weather + map for every farm</span></div><div class="preview__stat"><strong>undo</strong><span>soft delete with recovery</span></div></div>
+            </div>
+            <div class="preview__shot" style="--tint:#E2F2DF">
+              <img src="images/sproutscan.png" alt="Screenshot of sproutscan" onerror="this.remove()">
+              <span>screenshot of sproutscan</span>
+            </div>
+          </article>
+          <article class="preview" id="p-enclave" aria-labelledby="t-enclave" hidden>
+            <p class="preview__no">PROJECT 002</p>
+            <h2 class="preview__name" id="t-enclave">enclave</h2>
+            <div class="preview__meta">
+              <p>team project · 2026</p>
+              <ul class="preview__tags"><li>Foundation-Sec-8B</li><li>Ollama</li><li>SQLite</li><li>Docker</li></ul>
+            </div>
+            <div class="preview__body">
+              <div>
+                <p class="preview__desc">A local AI copilot for SOC alert triage. The model runs on the machine itself, so alerts never leave it.</p>
+                <h3 class="preview__label">MY ROLE</h3>
+                <p class="preview__role">Platform lead: lab, ingestion &amp; correlation, Docker platform, system &amp; network security.</p>
+              </div>
+              <div class="preview__stats"><div class="preview__stat"><strong>0</strong><span>outbound packets</span></div><div class="preview__stat"><strong>offline</strong><span>model never leaves the box</span></div></div>
+            </div>
+            <div class="preview__shot" style="--tint:#F1E9F8">
+              <img src="images/enclave.png" alt="Screenshot of enclave" onerror="this.remove()">
+              <span>screenshot of enclave</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="finder__status">2 items · 1 selected · 0 bytes sent</footer>
+    </section>
+  </div>
+
+  <script src="js/projects.js?v=3"></script>
+</body>
+</html>
