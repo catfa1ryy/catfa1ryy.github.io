@@ -295,8 +295,6 @@ body.no-scroll { overflow: hidden; }
   grid-template-columns: 360px 1fr;
   column-gap: 44px;
   row-gap: 28px;
-  max-height: calc(100svh - var(--lan) - 24px);
-  overflow-y: auto;
   padding: 52px 44px 40px;
   background: #FFFFFF;
   border: 1px solid #E1DEF6;
@@ -722,3 +720,8 @@ body.no-scroll { overflow: hidden; }
   .page-link { font-size: 12px; padding: 0 8px; }
   .finder__path { justify-content: flex-start; padding-left: 84px; }
 }
+
+/* the whole overlay scrolls, so the lanyard and badge move together */
+.overlay:not(.overlay--window) { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.overlay:not(.overlay--window) .overlay__backdrop { position: fixed; }
+.overlay:not(.overlay--window) .badge-drop { margin-bottom: 32px; flex: none; }
