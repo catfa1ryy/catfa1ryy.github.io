@@ -318,10 +318,17 @@ body.no-scroll { overflow: hidden; }
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12);
 }
 
-.badge__close {
+.badge__nav {
   position: absolute;
   top: 10px;
   right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.badge__close {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
   padding: 8px 10px;
   border: 0;
@@ -691,4 +698,27 @@ body.no-scroll { overflow: hidden; }
   .overlay--window.is-open .finder,
   .overlay--window.is-closing .finder,
   .preview.is-entering { animation: none; }
+}
+
+/* links between whoami and projects */
+.page-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background .15s;
+}
+.page-link:hover { background: #F1EFFD; color: var(--ink-dark); }
+.page-link:focus-visible { outline: 2px dashed var(--ink); outline-offset: 2px; }
+.finder__back { margin-left: auto; position: relative; z-index: 1; min-height: 32px; font-size: 12px; }
+@media (max-width: 760px) {
+  /* phone: link on the left, [ x ] on the right, the lanyard clip in between */
+  .badge__nav { top: 2px; left: 8px; right: 8px; justify-content: space-between; gap: 0; }
+  .page-link { font-size: 12px; padding: 0 8px; }
+  .finder__path { justify-content: flex-start; padding-left: 84px; }
 }
