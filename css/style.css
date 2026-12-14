@@ -1,0 +1,225 @@
+/* ---------- tokens ---------- */
+:root {
+  --ink: #4B3FD6;
+  --ink-dark: #2E2499;
+  --grey: #6E6E78;
+  --text: #1D1D1F;
+  --soft-text: #4A4A52;
+  --line: #D9D9DE;
+  --mono: 'Space Mono', ui-monospace, monospace;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+  /* animation timing */
+  --fp-time: 1.8s;      /* fingerprint swirl-in */
+  --pop-start: 1.55s;   /* first box pops */
+  --pop-gap: 0.12s;     /* gap between boxes */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  color: var(--text);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+a { color: var(--ink); }
+a:hover { color: var(--ink-dark); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 0 24px 30px;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--grey);
+}
+
+/* ---------- home ---------- */
+.home {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 48px 0 24px;
+}
+
+/* the fingerprint sits in a box shaped like the drawing (440 × 560) */
+.stage {
+  position: relative;
+  width: min(440px, 62vw, calc((100svh - 280px) * 0.786));
+  min-width: 240px;
+  aspect-ratio: 440 / 560;
+}
+
+.fingerprint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  cursor: pointer;
+}
+.fingerprint path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* ---------- the five objects ---------- */
+.obj {
+  container-type: inline-size;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 31.4%;
+  aspect-ratio: 138 / 126;
+  display: block;
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--text);
+  transition: translate .2s ease, box-shadow .2s ease;
+}
+.obj:hover,
+.obj:focus-visible {
+  translate: 0 -6px;
+  box-shadow: 0 10px 24px rgba(75, 63, 214, .18);
+  color: var(--text);
+}
+.obj:focus-visible { outline: 2px dashed var(--ink); outline-offset: 4px; }
+
+.obj__art {
+  position: absolute;
+  left: 13.8%;
+  top: 7%;
+  width: 72.4%;
+  height: auto;
+}
+
+.obj__num {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: max(18px, 16cqw);
+  height: max(18px, 16cqw);
+  border: 1.5px solid var(--text);
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: max(10px, 8.7cqw);
+}
+
+.obj__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6%;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: max(11px, 10.1cqw);
+  text-shadow: 0 0 4px #fff, 0 0 4px #fff;
+}
+
+/* ---------- name ---------- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.intro__name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(34px, 3.4vw, 46px);
+  line-height: 1;
+  color: var(--text);
+}
+.intro__role {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: var(--grey);
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 600px) {
+  .stage { width: min(300px, 70vw); }
+  .obj { width: 36%; }
+  .footer { font-size: 13px; }
+}
+
+/* ---------- intro animation ----------
+   .js is added in <head>, .is-playing by js/main.js.
+   Without JavaScript everything just shows. */
+.js .fingerprint,
+.js .obj,
+.js .obj__num,
+.js .intro,
+.js .footer { opacity: 0; }
+
+.is-playing .fingerprint {
+  animation: swirl-in var(--fp-time) cubic-bezier(.2, .7, .2, 1) forwards;
+}
+.is-playing .obj {
+  animation: pop .55s cubic-bezier(.34, 1.56, .64, 1) forwards;
+  animation-delay: calc(var(--pop-start) + var(--i) * var(--pop-gap));
+}
+.is-playing .obj__num {
+  animation: badge .35s cubic-bezier(.34, 1.56, .64, 1) forwards;
+  animation-delay: calc(var(--pop-start) + var(--i) * var(--pop-gap) + .25s);
+}
+.is-playing .intro {
+  animation: rise .6s ease forwards;
+  animation-delay: calc(var(--pop-start) + 3 * var(--pop-gap) + .3s);
+}
+.is-playing .footer {
+  animation: rise .6s ease forwards;
+  animation-delay: calc(var(--pop-start) + 3 * var(--pop-gap) + .5s);
+}
+
+@keyframes swirl-in {
+  from { opacity: 0; transform: rotate(-35deg) scale(.78); }
+  30%  { opacity: 1; }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(28px) scale(.4); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes badge {
+  from { opacity: 0; transform: scale(0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .fingerprint, .js .obj, .js .obj__num, .js .intro, .js .footer {
+    opacity: 1;
+    animation: none !important;
+  }
+}
