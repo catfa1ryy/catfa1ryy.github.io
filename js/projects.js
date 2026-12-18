@@ -1,7 +1,7 @@
-// projects: a Finder-style window, on its own page (projects.html).
-// Click a pill (or use ‹ › / the arrow keys) to preview a project.
+// projects: a finder-style window, on its own page (projects.html).
+// click a pill (or use ‹ › / the arrow keys) to preview a project.
 // projects.html#enclave opens with that project selected.
-// The red dot, Esc or a click outside closes it and goes back home.
+// the red dot, esc or a click outside closes it and goes back home.
 
 (function () {
   const overlay = document.getElementById('projects');

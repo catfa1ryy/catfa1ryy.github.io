@@ -1,5 +1,5 @@
 // whoami: the ID badge, on its own page (whoami.html).
-// The badge drops in on load. [ x ], Esc or a click outside the badge
+// badge drops in on load x, esc or a click outside the badge
 // lifts it away and goes back to the home page.
 
 (function () {
